@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Emeli 💧 — From Jeiron</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{overflow-x:hidden}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:linear-gradient(180deg,#0a1929 0%,#0f2847 50%,#1a3a5c 100%);
+  color:#e8f1ff;
+  min-height:100vh;
+  position:relative;
+}
+
+/* Lluvia animada de fondo */
+.rain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:hidden}
+.drop{position:absolute;width:2px;height:14px;background:linear-gradient(180deg,transparent,rgba(180,210,255,.6));border-radius:50%;animation:fall linear infinite}
+@keyframes fall{
+  0%{transform:translateY(-100vh)}
+  100%{transform:translateY(100vh)}
+}
+
+.container{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:30px 20px}
+
+/* Hero */
+.hero{text-align:center;padding:60px 20px 40px}
+.hero-emoji{font-size:80px;margin-bottom:10px;display:inline-block;animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:48px;font-weight:900;background:linear-gradient(135deg,#7dd3fc,#e0f2fe,#7dd3fc);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:12px;line-height:1.1}
+.hero p{font-size:16px;color:#a8c8e8;font-style:italic}
+.hero .signature{margin-top:20px;font-family:'Caveat',cursive;font-size:24px;color:#fbbf24}
+
+/* Navegación */
+.nav-tabs{display:flex;justify-content:center;gap:8px;margin:30px 0;flex-wrap:wrap}
+.nav-tab{padding:10px 20px;background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.3);border-radius:30px;color:#e8f1ff;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;transition:all .3s}
+.nav-tab:hover{background:rgba(125,211,252,.15);transform:translateY(-2px)}
+.nav-tab.active{background:linear-gradient(135deg,#0ea5e9,#0284c7);border-color:#7dd3fc;box-shadow:0 4px 20px rgba(125,211,252,.4)}
+
+.section{display:none;animation:fadeIn .6s ease}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* === DIPLOMA === */
+.diploma{background:linear-gradient(135deg,#fef3c7,#fde68a,#fcd34d);color:#451a03;border-radius:20px;padding:50px 40px;position:relative;box-shadow:0 25px 80px rgba(0,0,0,.5);border:8px double #92400e}
+.diploma::before{content:'';position:absolute;top:15px;left:15px;right:15px;bottom:15px;border:2px solid #92400e;border-radius:10px;pointer-events:none}
+.diploma-content{position:relative;text-align:center}
+.diploma-seal{font-size:60px;margin-bottom:10px}
+.diploma h2{font-family:'Playfair Display',serif;font-size:32px;color:#78350f;margin-bottom:8px;letter-spacing:2px}
+.diploma .subtitle{font-size:13px;color:#92400e;letter-spacing:3px;text-transform:uppercase;margin-bottom:30px}
+.diploma .awarded{font-size:15px;font-style:italic;color:#78350f;margin-bottom:15px}
+.diploma .name{font-family:'Playfair Display',serif;font-size:42px;font-weight:900;color:#451a03;margin-bottom:20px;text-decoration:underline;text-decoration-style:double;text-underline-offset:8px}
+.diploma .for{font-size:15px;color:#78350f;margin-bottom:10px;font-style:italic}
+.diploma .achievement{font-size:22px;font-family:'Playfair Display',serif;color:#451a03;line-height:1.5;margin:15px 30px}
+.diploma .achievement-en{font-size:14px;color:#92400e;font-style:italic;margin-top:8px;margin-bottom:25px}
+.diploma .location{font-size:14px;color:#78350f;margin-bottom:30px}
+.diploma .footer{display:flex;justify-content:space-around;margin-top:40px;font-size:12px;color:#78350f}
+.diploma .footer .sig{text-align:center}
+.diploma .footer .sig-line{font-family:'Caveat',cursive;font-size:22px;color:#451a03;border-bottom:1px solid #92400e;padding-bottom:4px;margin-bottom:6px;min-width:140px}
+.diploma .stamp{position:absolute;top:50px;right:50px;width:90px;height:90px;border:3px solid #b91c1c;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#b91c1c;font-weight:700;font-size:10px;text-align:center;line-height:1.2;transform:rotate(-15deg);opacity:.7}
+
+/* === MINI JUEGO === */
+.game-wrapper{background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.3);border-radius:20px;padding:30px;text-align:center}
+.game-wrapper h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:8px;color:#7dd3fc}
+.game-wrapper .game-sub{font-size:14px;color:#a8c8e8;margin-bottom:20px;font-style:italic}
+.game-stats{display:flex;justify-content:space-around;margin-bottom:15px;font-size:14px}
+.game-stats div{background:rgba(255,255,255,.05);padding:8px 16px;border-radius:10px;border:1px solid rgba(125,211,252,.2)}
+.game-stats .label{font-size:11px;color:#a8c8e8;text-transform:uppercase;letter-spacing:1px}
+.game-stats .value{font-size:20px;font-weight:700;color:#fbbf24}
+#gameCanvas{background:linear-gradient(180deg,#1e3a5f,#2d5a8f);border-radius:12px;display:block;margin:0 auto;cursor:none;max-width:100%;border:2px solid rgba(125,211,252,.3)}
+.game-btn{margin-top:15px;padding:12px 30px;background:linear-gradient(135deg,#0ea5e9,#0284c7);border:none;border-radius:30px;color:white;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;transition:all .3s}
+.game-btn:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(14,165,233,.5)}
+.game-instructions{margin-top:12px;font-size:13px;color:#a8c8e8;font-style:italic}
+
+/* === CUENTO === */
+.story{background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.3);border-radius:20px;padding:40px;min-height:400px}
+.story h2{font-family:'Playfair Display',serif;font-size:28px;margin-bottom:6px;color:#7dd3fc;text-align:center}
+.story .story-sub{font-size:13px;color:#a8c8e8;text-align:center;margin-bottom:30px;font-style:italic}
+.scene{margin-bottom:25px;animation:fadeIn .6s ease}
+.scene-image{font-size:60px;text-align:center;margin-bottom:15px}
+.scene-text-en{font-family:'Playfair Display',serif;font-size:19px;line-height:1.6;color:#e0f2fe;margin-bottom:10px;font-style:italic}
+.scene-text-es{font-size:14px;line-height:1.6;color:#a8c8e8;padding:12px 15px;background:rgba(125,211,252,.08);border-left:3px solid #7dd3fc;border-radius:6px}
+.scene-text-es::before{content:'🇪🇸 ';margin-right:5px}
+.choices{display:flex;flex-direction:column;gap:10px;margin-top:25px}
+.choice{padding:14px 20px;background:rgba(255,255,255,.05);border:1px solid rgba(125,211,252,.3);border-radius:12px;color:#e8f1ff;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;text-align:left;transition:all .3s}
+.choice:hover{background:rgba(125,211,252,.15);border-color:#7dd3fc;transform:translateX(5px)}
+.choice .choice-en{display:block;font-weight:500;margin-bottom:4px}
+.choice .choice-es{display:block;font-size:12px;color:#a8c8e8;font-style:italic}
+.ending{text-align:center;padding:30px 20px;background:linear-gradient(135deg,rgba(251,191,36,.1),rgba(125,211,252,.1));border-radius:15px;border:1px dashed #fbbf24;margin-top:20px}
+.ending h3{font-family:'Playfair Display',serif;font-size:22px;color:#fbbf24;margin-bottom:12px}
+.ending p{font-size:14px;line-height:1.7;margin-bottom:8px}
+.restart{margin-top:20px;padding:10px 25px;background:transparent;border:1px solid #fbbf24;color:#fbbf24;border-radius:30px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:13px;transition:all .3s}
+.restart:hover{background:#fbbf24;color:#451a03}
+
+/* Mensaje final */
+.final-msg{text-align:center;margin-top:40px;padding:25px;background:rgba(251,191,36,.08);border:1px dashed rgba(251,191,36,.4);border-radius:15px;font-family:'Caveat',cursive;font-size:22px;color:#fbbf24;line-height:1.4}
+
+@media (max-width:600px){
+  .hero h1{font-size:32px}
+  .diploma{padding:30px 20px}
+  .diploma .name{font-size:30px}
+  .diploma .achievement{font-size:17px;margin:15px 5px}
+  .diploma .stamp{width:65px;height:65px;font-size:8px;top:25px;right:25px}
+  .diploma .footer{flex-direction:column;gap:25px}
+  .scene-text-en{font-size:16px}
+  .nav-tab{padding:8px 14px;font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<!-- Lluvia de fondo -->
+<div class="rain" id="rain"></div>
+
+<div class="container">
+  
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-emoji">🌧️</div>
+    <h1>Para Emeli</h1>
+    <p>Una página especial para Emeli 💧</p>
+    <div class="signature">— con cariño, Jeiron ✨</div>
+  </div>
+
+  <!-- TABS -->
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showSection('diploma',this)">🎓 Diploma</button>
+    <button class="nav-tab" onclick="showSection('game',this)">🎮 Juego</button>
+    <button class="nav-tab" onclick="showSection('story',this)">📖 Cuento</button>
+  </div>
+
+  <!-- DIPLOMA -->
+  <div class="section active" id="section-diploma">
+    <div class="diploma">
+      <div class="stamp">OFFICIAL<br>SEAL<br>★ 2026 ★</div>
+      <div class="diploma-content">
+        <div class="diploma-seal">🏆</div>
+        <h2>Certificate of Excellence</h2>
+        <div class="subtitle">~ Certificado Oficial ~</div>
+        
+        <div class="awarded">This certificate is proudly awarded to</div>
+        <div class="name">Emeli</div>
+        
+        <div class="for">For the extraordinary achievement of:</div>
+        <div class="achievement">"Getting completely soaked in San Francisco de Macorís without losing her smile"</div>
+        <div class="achievement-en">— Mojarse en Macorís y seguir siendo increíble —</div>
+        
+        <div class="location">📍 San Francisco de Macorís, República Dominicana</div>
+        
+        <div class="footer">
+          <div class="sig">
+            <div class="sig-line">Jeiron</div>
+            <div>Friend / Amigo</div>
+          </div>
+          <div class="sig">
+            <div class="sig-line">May 26, 2026</div>
+            <div>Date / Fecha</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div style="text-align:center;margin-top:25px">
+      <button onclick="exportDiplomaPDF()" style="padding:14px 32px;background:linear-gradient(135deg,#fbbf24,#f59e0b);border:none;border-radius:30px;color:#451a03;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:700;cursor:pointer;transition:all .3s;box-shadow:0 4px 20px rgba(251,191,36,.3)" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform='translateY(0)'">
+        📄 Descargar diploma en PDF / Download as PDF
+      </button>
+    </div>
+    
+    <div class="final-msg">
+      "Even the rain wanted to hug you, Emeli" 💙<br>
+      <span style="font-size:16px;font-style:italic">— Hasta la lluvia quería abrazarte</span>
+    </div>
+  </div>
+
+  <!-- JUEGO -->
+  <div class="section" id="section-game">
+    <div class="game-wrapper">
+      <h2>🌂 Help Emeli! / ¡Ayuda a Emeli!</h2>
+      <div class="game-sub">Dodge raindrops 💧 and BOMBS 💣 · Esquiva las gotas y las bombas</div>
+      
+      <div class="game-stats">
+        <div>
+          <div class="label">Score</div>
+          <div class="value" id="score">0</div>
+        </div>
+        <div>
+          <div class="label">Best</div>
+          <div class="value" id="best">0</div>
+        </div>
+        <div>
+          <div class="label">Lives</div>
+          <div class="value" id="lives">❤️❤️❤️</div>
+        </div>
+      </div>
+      
+      <canvas id="gameCanvas" width="600" height="400"></canvas>
+      
+      <button class="game-btn" id="startBtn" onclick="startGame()">▶ Start / Empezar</button>
+      <div class="game-instructions">💡 Tip: Click on canvas first, then move your mouse</div>
+    </div>
+  </div>
+
+  <!-- CUENTO -->
+  <div class="section" id="section-story">
+    <div class="story">
+      <h2>📖 The Macorís Adventure</h2>
+      <div class="story-sub">La aventura de Macorís — Choose your path / Elige tu camino</div>
+      <div id="storyContent"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============ LLUVIA ============ */
+const rain = document.getElementById('rain');
+for(let i=0; i<60; i++){
+  const drop = document.createElement('div');
+  drop.className = 'drop';
+  drop.style.left = Math.random()*100 + '%';
+  drop.style.animationDuration = (0.6 + Math.random()*0.8) + 's';
+  drop.style.animationDelay = Math.random()*2 + 's';
+  drop.style.opacity = 0.3 + Math.random()*0.5;
+  rain.appendChild(drop);
+}
+
+/* ============ TABS ============ */
+function showSection(id, btn){
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('section-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id === 'story') renderStory('start');
+}
+
+/* ============ JUEGO ============ */
+const canvas = document.getElementById('gameCanvas');
+const ctx = canvas.getContext('2d');
+let player = {x: 300, y: 350, w: 40, h: 50};
+let drops = [];
+let bombs = [];
+let messages = [];
+let score = 0;
+let lives = 3;
+let gameRunning = false;
+let best = parseInt(localStorage.getItem('emeli_best') || '0');
+
+const funnyPhrases = [
+  "¡Emeli no sabe usar sombrilla y se mojó! 🌧️",
+  "Emeli: 'I'm... wet' 😅",
+  "¡Cuidado con las bombas, Emeli! 💣",
+  "Otra vez mojada en Macorís 💧",
+  "Emeli's English class is waiting! 📚",
+  "¡La sombrilla está más mojada que tú! ☔",
+  "Emeli, ¿no viste el pronóstico? 🌦️",
+  "Run, Emeli, run! 🏃‍♀️",
+  "Hasta la lluvia te persigue 🌧️",
+  "Emeli olvidó la sombrilla otra vez 🤦‍♀️",
+  "Stay dry, Emeli! 💙",
+  "¡Esa bomba casi te toca! 💥",
+  "Macorís te quiere mojar 😂",
+  "Practice your English while dodging! 🎯",
+  "Emeli pro-nivel esquivando 🎮"
+];
+document.getElementById('best').textContent = best;
+
+canvas.addEventListener('mousemove', e => {
+  const rect = canvas.getBoundingClientRect();
+  const scale = canvas.width / rect.width;
+  player.x = (e.clientX - rect.left) * scale;
+  if(player.x < 20) player.x = 20;
+  if(player.x > canvas.width - 20) player.x = canvas.width - 20;
+});
+
+canvas.addEventListener('touchmove', e => {
+  e.preventDefault();
+  const rect = canvas.getBoundingClientRect();
+  const scale = canvas.width / rect.width;
+  const touch = e.touches[0];
+  player.x = (touch.clientX - rect.left) * scale;
+  if(player.x < 20) player.x = 20;
+  if(player.x > canvas.width - 20) player.x = canvas.width - 20;
+}, {passive: false});
+
+function spawnDrop(){
+  drops.push({
+    x: Math.random() * (canvas.width - 20) + 10,
+    y: -20,
+    speed: 2 + Math.random() * 3 + score * 0.02,
+    size: 8 + Math.random() * 6
+  });
+}
+
+function drawEmeli(){
+  // Cuerpo (paraguas + persona)
+  // Paraguas
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(player.x, player.y - 20, 22, Math.PI, 0);
+  ctx.fill();
+  // Palito del paraguas
+  ctx.strokeStyle = '#451a03';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(player.x, player.y - 20);
+  ctx.lineTo(player.x, player.y + 5);
+  ctx.stroke();
+  // Cabeza
+  ctx.fillStyle = '#fde68a';
+  ctx.beginPath();
+  ctx.arc(player.x, player.y + 5, 6, 0, Math.PI * 2);
+  ctx.fill();
+  // Cuerpo
+  ctx.fillStyle = '#0ea5e9';
+  ctx.fillRect(player.x - 7, player.y + 10, 14, 18);
+  // Piernitas
+  ctx.fillStyle = '#1e3a5f';
+  ctx.fillRect(player.x - 6, player.y + 28, 4, 8);
+  ctx.fillRect(player.x + 2, player.y + 28, 4, 8);
+}
+
+function drawDrop(d){
+  ctx.fillStyle = '#7dd3fc';
+  ctx.beginPath();
+  ctx.ellipse(d.x, d.y, d.size/2.5, d.size, 0, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#e0f2fe';
+  ctx.beginPath();
+  ctx.arc(d.x - 1, d.y - 1, 1.5, 0, Math.PI*2);
+  ctx.fill();
+}
+
+function spawnBomb(){
+  bombs.push({
+    x: Math.random() * (canvas.width - 30) + 15,
+    y: -20,
+    speed: 2.5 + Math.random() * 2 + score * 0.015,
+    size: 14,
+    rotation: 0
+  });
+}
+
+function drawBomb(b){
+  ctx.save();
+  ctx.translate(b.x, b.y);
+  ctx.rotate(b.rotation);
+  // Cuerpo de la bomba (círculo negro)
+  ctx.fillStyle = '#1a1a1a';
+  ctx.beginPath();
+  ctx.arc(0, 0, b.size, 0, Math.PI*2);
+  ctx.fill();
+  // Brillo
+  ctx.fillStyle = '#444';
+  ctx.beginPath();
+  ctx.arc(-4, -4, 4, 0, Math.PI*2);
+  ctx.fill();
+  // Mecha
+  ctx.strokeStyle = '#92400e';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(0, -b.size);
+  ctx.lineTo(3, -b.size - 6);
+  ctx.lineTo(-2, -b.size - 10);
+  ctx.stroke();
+  // Chispa
+  ctx.fillStyle = '#fbbf24';
+  ctx.beginPath();
+  ctx.arc(-2, -b.size - 10, 2.5, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = '#fef3c7';
+  ctx.beginPath();
+  ctx.arc(-2, -b.size - 10, 1, 0, Math.PI*2);
+  ctx.fill();
+  ctx.restore();
+  b.rotation += 0.05;
+}
+
+function spawnMessage(){
+  const text = funnyPhrases[Math.floor(Math.random() * funnyPhrases.length)];
+  messages.push({
+    text: text,
+    x: 50 + Math.random() * (canvas.width - 250),
+    y: 30 + Math.random() * 100,
+    life: 120,
+    maxLife: 120
+  });
+}
+
+function drawMessages(){
+  messages.forEach((m, i) => {
+    const alpha = Math.min(1, m.life / 30);
+    ctx.fillStyle = `rgba(0, 0, 0, ${alpha * 0.75})`;
+    const metrics = ctx.measureText(m.text);
+    ctx.font = 'bold 14px DM Sans';
+    const w = ctx.measureText(m.text).width;
+    ctx.fillRect(m.x - 8, m.y - 16, w + 16, 24);
+    ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+    ctx.fillText(m.text, m.x, m.y);
+    m.life--;
+    m.y -= 0.3;
+    if(m.life <= 0) messages.splice(i, 1);
+  });
+}
+
+function checkBombHit(b){
+  // Bomba pega en cualquier parte del jugador (incluye paraguas)
+  const dx = Math.abs(b.x - player.x);
+  const dy = b.y - (player.y - 10);
+  return dx < 24 && dy > -15 && dy < 40;
+}
+
+function checkCollision(d){
+  // Solo cuenta como golpe si pega en el cuerpo (no en el paraguas)
+  const dx = Math.abs(d.x - player.x);
+  const dy = d.y - (player.y + 5);
+  return dx < 12 && dy > 0 && dy < 30;
+}
+
+function checkUmbrella(d){
+  // Si pega en el paraguas, la gota se "bloquea"
+  const dx = Math.abs(d.x - player.x);
+  const dy = d.y - (player.y - 20);
+  return dx < 22 && dy > -5 && dy < 8;
+}
+
+let frame = 0;
+let explosions = [];
+
+function drawExplosion(e){
+  const progress = 1 - (e.life / 20);
+  const radius = 5 + progress * 50;
+  ctx.fillStyle = `rgba(251, 191, 36, ${e.life / 20})`;
+  ctx.beginPath();
+  ctx.arc(e.x, e.y, radius, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = `rgba(239, 68, 68, ${e.life / 20})`;
+  ctx.beginPath();
+  ctx.arc(e.x, e.y, radius * 0.6, 0, Math.PI*2);
+  ctx.fill();
+  ctx.fillStyle = `rgba(255, 255, 255, ${e.life / 20})`;
+  ctx.beginPath();
+  ctx.arc(e.x, e.y, radius * 0.25, 0, Math.PI*2);
+  ctx.fill();
+  e.life--;
+}
+
+function gameLoop(){
+  if(!gameRunning) return;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+  // Suelo
+  ctx.fillStyle = 'rgba(30, 58, 95, 0.5)';
+  ctx.fillRect(0, canvas.height - 30, canvas.width, 30);
+  
+  frame++;
+  if(frame % 25 === 0) spawnDrop();
+  // Bombas: cada ~3 segundos (180 frames a 60fps), un poco aleatorio
+  if(frame % 180 === 0 || (frame > 300 && Math.random() < 0.005)) spawnBomb();
+  // Frases divertidas: cada ~4 segundos
+  if(frame % 240 === 60) spawnMessage();
+  
+  // GOTAS de lluvia
+  drops.forEach((d, i) => {
+    d.y += d.speed;
+    drawDrop(d);
+    
+    if(checkUmbrella(d)){
+      drops.splice(i, 1);
+      score += 2;
+      return;
+    }
+    
+    if(checkCollision(d)){
+      drops.splice(i, 1);
+      lives--;
+      updateLives();
+      if(lives <= 0){
+        endGame();
+        return;
+      }
+    }
+    
+    if(d.y > canvas.height){
+      drops.splice(i, 1);
+      score += 1;
+    }
+  });
+  
+  // BOMBAS
+  bombs.forEach((b, i) => {
+    b.y += b.speed;
+    drawBomb(b);
+    
+    if(checkBombHit(b)){
+      // Explosión
+      explosions.push({x: b.x, y: b.y, life: 20});
+      // La bomba elimina todas las gotas cercanas (efecto de explosión)
+      drops = drops.filter(d => {
+        const dx = d.x - b.x;
+        const dy = d.y - b.y;
+        return Math.sqrt(dx*dx + dy*dy) > 80;
+      });
+      bombs.splice(i, 1);
+      lives -= 2;
+      updateLives();
+      if(lives <= 0){
+        endGame();
+        return;
+      }
+    }
+    
+    if(b.y > canvas.height){
+      bombs.splice(i, 1);
+      score += 5; // bonus por esquivar bombas
+    }
+  });
+  
+  // EXPLOSIONES
+  explosions.forEach((e, i) => {
+    drawExplosion(e);
+    if(e.life <= 0) explosions.splice(i, 1);
+  });
+  
+  drawEmeli();
+  drawMessages();
+  document.getElementById('score').textContent = score;
+  
+  requestAnimationFrame(gameLoop);
+}
+
+function updateLives(){
+  if(lives <= 0) document.getElementById('lives').textContent = '💔';
+  else document.getElementById('lives').textContent = '❤️'.repeat(Math.max(0, lives));
+}
+
+function startGame(){
+  drops = [];
+  bombs = [];
+  messages = [];
+  explosions = [];
+  score = 0;
+  lives = 3;
+  frame = 0;
+  gameRunning = true;
+  updateLives();
+  document.getElementById('startBtn').textContent = '⏸ Restart / Reiniciar';
+  gameLoop();
+}
+
+function endGame(){
+  gameRunning = false;
+  if(score > best){
+    best = score;
+    localStorage.setItem('emeli_best', best);
+    document.getElementById('best').textContent = best;
+  }
+  ctx.fillStyle = 'rgba(0,0,0,.7)';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = 'bold 32px DM Sans';
+  ctx.textAlign = 'center';
+  ctx.fillText('¡Game Over!', canvas.width/2, canvas.height/2 - 20);
+  ctx.fillStyle = '#e8f1ff';
+  ctx.font = '18px DM Sans';
+  ctx.fillText('Score: ' + score, canvas.width/2, canvas.height/2 + 15);
+  ctx.font = '14px DM Sans';
+  ctx.fillStyle = '#a8c8e8';
+  ctx.fillText('You got soaked! Emeli style 💧', canvas.width/2, canvas.height/2 + 45);
+}
+
+// Pantalla inicial del juego
+ctx.fillStyle = '#1e3a5f';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+ctx.fillStyle = '#7dd3fc';
+ctx.font = 'bold 24px DM Sans';
+ctx.textAlign = 'center';
+ctx.fillText('🌂 Ready to play?', canvas.width/2, canvas.height/2 - 10);
+ctx.fillStyle = '#a8c8e8';
+ctx.font = '14px DM Sans';
+ctx.fillText('Press Start to begin', canvas.width/2, canvas.height/2 + 20);
+
+/* ============ CUENTO ============ */
+const story = {
+  start: {
+    img: '🌤️',
+    en: "It's a sunny morning in San Francisco de Macorís. Emeli is on her way to her English class. Suddenly, dark clouds appear in the sky...",
+    es: "Es una mañana soleada en San Francisco de Macorís. Emeli va camino a su clase de inglés. De repente, nubes oscuras aparecen en el cielo...",
+    choices: [
+      {en: "🏃‍♀️ Run faster to class", es: "Correr más rápido a clase", next: "run"},
+      {en: "🛒 Stop at a store for shelter", es: "Parar en una tienda a refugiarse", next: "store"},
+      {en: "☔ Keep walking calmly", es: "Seguir caminando tranquila", next: "calm"}
+    ]
+  },
+  run: {
+    img: '🏃‍♀️💨',
+    en: "Emeli runs fast! But the rain catches her halfway. Now she has two options...",
+    es: "¡Emeli corre rápido! Pero la lluvia la alcanza a mitad de camino. Ahora tiene dos opciones...",
+    choices: [
+      {en: "🌳 Hide under a tree", es: "Esconderse bajo un árbol", next: "tree"},
+      {en: "💪 Keep running to class", es: "Seguir corriendo a clase", next: "soaked"}
+    ]
+  },
+  store: {
+    img: '🏪',
+    en: "Emeli enters a colmado. The owner offers her coffee and they chat in English to practice. She's late, but happy.",
+    es: "Emeli entra a un colmado. El dueño le ofrece café y conversan en inglés para practicar. Llega tarde, pero feliz.",
+    choices: [
+      {en: "✨ See ending", es: "Ver final", next: "ending_smart"}
+    ]
+  },
+  calm: {
+    img: '🚶‍♀️',
+    en: "Emeli walks calmly... and gets completely soaked. But she looks fabulous doing it.",
+    es: "Emeli camina tranquila... y se moja completamente. Pero se ve fabulosa haciéndolo.",
+    choices: [
+      {en: "✨ See ending", es: "Ver final", next: "ending_iconic"}
+    ]
+  },
+  tree: {
+    img: '🌳⚡',
+    en: "Bad idea! Lightning never strikes trees... oh wait, yes it does. Emeli runs out quickly. She's soaked anyway.",
+    es: "¡Mala idea! Los rayos nunca caen en árboles... espera, sí lo hacen. Emeli sale corriendo. Se moja igual.",
+    choices: [
+      {en: "✨ See ending", es: "Ver final", next: "ending_lesson"}
+    ]
+  },
+  soaked: {
+    img: '💧🌧️',
+    en: "Emeli arrives at class completely soaked. Her teacher asks: 'How are you today, Emeli?' She answers: 'I'm... wet.' The whole class laughs.",
+    es: "Emeli llega a clase completamente mojada. La profe pregunta: 'How are you today, Emeli?' Ella responde: 'I'm... wet.' Toda la clase ríe.",
+    choices: [
+      {en: "✨ See ending", es: "Ver final", next: "ending_legend"}
+    ]
+  },
+  ending_smart: {
+    ending: true,
+    title: "🧠 The Smart Ending",
+    en: "You chose wisely! Emeli practiced English, made a new friend, and stayed dry. She's basically a genius.",
+    es: "¡Elegiste sabiamente! Emeli practicó inglés, hizo un nuevo amigo, y se mantuvo seca. Básicamente es un genio."
+  },
+  ending_iconic: {
+    ending: true,
+    title: "✨ The Iconic Ending",
+    en: "Emeli walks into class soaked but with attitude. Everyone thinks it's the new style. Suddenly, half the class shows up wet the next day. She started a trend.",
+    es: "Emeli entra a clase mojada pero con actitud. Todos piensan que es el nuevo estilo. Al día siguiente, media clase llega mojada. Inició una tendencia."
+  },
+  ending_lesson: {
+    ending: true,
+    title: "📚 The Lesson Ending",
+    en: "Emeli learned two things that day: 1) Never hide under a tree in a storm. 2) Always carry an umbrella in Macorís.",
+    es: "Emeli aprendió dos cosas ese día: 1) Nunca te escondas bajo un árbol en tormenta. 2) Siempre carga paraguas en Macorís."
+  },
+  ending_legend: {
+    ending: true,
+    title: "👑 The Legendary Ending",
+    en: "The 'I'm... wet' moment became legendary. Years later, English teachers in Macorís still tell the story to their students.",
+    es: "El momento 'I'm... wet' se volvió legendario. Años después, los profes de inglés en Macorís todavía les cuentan la historia a sus estudiantes."
+  }
+};
+
+function renderStory(key){
+  const scene = story[key];
+  const content = document.getElementById('storyContent');
+  
+  if(scene.ending){
+    content.innerHTML = `
+      <div class="scene">
+        <div class="ending">
+          <h3>${scene.title}</h3>
+          <p style="font-style:italic;color:#e0f2fe">${scene.en}</p>
+          <p style="color:#a8c8e8;margin-top:10px">${scene.es}</p>
+          <button class="restart" onclick="renderStory('start')">🔄 Try another path / Probar otro camino</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+  
+  let choicesHTML = scene.choices.map(c => `
+    <button class="choice" onclick="renderStory('${c.next}')">
+      <span class="choice-en">${c.en}</span>
+      <span class="choice-es">${c.es}</span>
+    </button>
+  `).join('');
+  
+  content.innerHTML = `
+    <div class="scene">
+      <div class="scene-image">${scene.img}</div>
+      <div class="scene-text-en">"${scene.en}"</div>
+      <div class="scene-text-es">${scene.es}</div>
+      <div class="choices">${choicesHTML}</div>
+    </div>
+  `;
+}
+
+renderStory('start');
+
+/* ============ EXPORTAR DIPLOMA EN PDF ============ */
+async function exportDiplomaPDF(){
+  const btn = event.target;
+  const originalText = btn.innerHTML;
+  btn.innerHTML = '⏳ Generando PDF...';
+  btn.disabled = true;
+  
+  try {
+    const diploma = document.querySelector('.diploma');
+    
+    const canvas = await html2canvas(diploma, {
+      backgroundColor: '#fde68a',
+      scale: 2,
+      logging: false,
+      useCORS: true
+    });
+    
+    const imgData = canvas.toDataURL('image/png');
+    const { jsPDF } = window.jspdf;
+    
+    // PDF horizontal tipo certificado
+    const pdf = new jsPDF({
+      orientation: 'landscape',
+      unit: 'mm',
+      format: 'a4'
+    });
+    
+    const pageWidth = 297;
+    const pageHeight = 210;
+    const imgWidth = canvas.width;
+    const imgHeight = canvas.height;
+    
+    // Calcular tamaño manteniendo proporción
+    const ratio = Math.min((pageWidth - 20) / imgWidth, (pageHeight - 20) / imgHeight);
+    const finalWidth = imgWidth * ratio;
+    const finalHeight = imgHeight * ratio;
+    const x = (pageWidth - finalWidth) / 2;
+    const y = (pageHeight - finalHeight) / 2;
+    
+    pdf.addImage(imgData, 'PNG', x, y, finalWidth, finalHeight);
+    pdf.save('Diploma_Emeli.pdf');
+    
+    btn.innerHTML = '✅ ¡Descargado!';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 2000);
+  } catch(err){
+    console.error(err);
+    btn.innerHTML = '❌ Error, intenta de nuevo';
+    setTimeout(() => {
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }, 2000);
+  }
+}
+</script>
+</body>
+</html>
